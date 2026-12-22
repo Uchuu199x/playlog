@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11131b"><title>PLAYLOG — Personal Library</title>
+<link rel="stylesheet" href="./style.css">
+</head><body>
+<div class="shell">
+<aside class="sidebar">
+<a class="brand" href="#"><span class="brand-mark">P</span><span>PLAYLOG<small>PERSONAL DATABASE</small></span></a>
+<div class="side-label">WORKSPACE</div>
+<button class="nav active" data-view="library"><span>▦</span> My library <b id="nav-count">0</b></button>
+<button class="nav" data-view="discover"><span>⌕</span> Discover</button>
+<div class="side-label space">YOUR COLLECTION</div>
+<button class="nav filter" data-filter="Playing"><span class="dot playing"></span> Playing</button>
+<button class="nav filter" data-filter="Plan to Play"><span class="dot plan"></span> Plan to play</button>
+<button class="nav filter" data-filter="Completed"><span class="dot completed"></span> Completed</button>
+<button class="nav filter" data-filter="On Hold"><span class="dot hold"></span> On hold</button>
+<button class="nav filter" data-filter="Dropped"><span class="dot dropped"></span> Dropped</button>
+<div class="sidebar-bottom"><div class="mini-avatar">PL</div><div><strong>My collection</strong><small>Stored on this device</small></div><span class="online"></span></div>
+</aside>
+<main class="main"><header class="topbar"><div class="crumb">WORKSPACE <span>/</span> <b id="crumb-name">MY LIBRARY</b></div><div class="top-right"><span class="sync"><i></i> LOCAL STORAGE</span><button class="icon-btn" id="export-btn" title="Export library">⇩</button></div></header>
+<section class="content">
+<div class="welcome"><div><div class="eyebrow">YOUR PERSONAL COLLECTION</div><h1 id="page-title">My library<span class="accent">.</span></h1><p id="page-subtitle">Every world you've played, in one place.</p></div><button class="primary" id="add-btn">＋ Add a title</button></div>
+<div class="stats">
+<div class="stat"><span>TOTAL TITLES</span><strong id="stat-total">0</strong><small>in your collection</small></div>
+<div class="stat"><span>PLAYING NOW</span><strong id="stat-playing">0</strong><small>currently in progress</small></div>
+<div class="stat"><span>COMPLETED</span><strong id="stat-completed">0</strong><small>stories finished</small></div>
+<div class="stat"><span>AVERAGE RATING</span><strong id="stat-rating">—</strong><small>your personal score</small></div>
+</div>
+<section id="library-view"><div class="section-head"><div><h2>Collection <span id="result-count">0</span></h2><p>Your games and visual novels, together.</p></div><div class="toolbar"><input id="library-search" class="small-search" placeholder="Filter your library…"><select id="sort-select"><option value="added">Recently added</option><option value="title">Title A–Z</option><option value="rating">Highest rated</option><option value="year">Release year</option></select></div></div>
+<div class="chips"><button class="chip selected" data-kind="All">All titles</button><button class="chip" data-kind="IGDB">Video games</button><button class="chip" data-kind="VNDB">Visual novels</button></div>
+<div id="library-grid" class="grid"></div><div id="empty-library" class="empty"><div class="empty-icon">▧</div><h3>Your library is waiting.</h3><p>Search IGDB and VNDB to add your first title.</p><button class="primary" id="empty-add">＋ Find something to play</button></div>
+</section>
+<section id="discover-view" class="hidden"><div class="section-head"><div><h2>Discover</h2><p>Search two databases from one place.</p></div></div>
+<div class="search-panel"><div class="search-row"><span>⌕</span><input id="search-input" placeholder="Search games, visual novels, titles…"><button class="primary" id="search-btn">Search</button></div><div class="search-options"><span>SEARCH IN</span><button class="source-pill active" data-source="both">All databases</button><button class="source-pill" data-source="igdb">IGDB games</button><button class="source-pill" data-source="vndb">VNDB visual novels</button></div></div>
+<div id="search-status" class="search-status">Try a title like “Persona 5”, “Hades”, or “Steins;Gate”.</div><div id="search-errors" class="errors"></div><div id="search-grid" class="grid"></div></section>
+<footer>PLAYLOG <span>·</span> DATA FROM <a href="https://www.igdb.com/" target="_blank" rel="noreferrer">IGDB</a> &amp; <a href="https://vndb.org/" target="_blank" rel="noreferrer">VNDB</a> <span>·</span> YOUR LIST STAYS ON THIS DEVICE</footer>
+</section></main></div>
+<dialog id="edit-dialog"><form method="dialog" id="edit-form"><div class="modal-top"><div><div class="eyebrow">YOUR PERSONAL ENTRY</div><h2 id="modal-title">Add to library</h2></div><button class="icon-btn close" value="cancel">×</button></div>
+<input type="hidden" id="entry-key"><div id="modal-summary" class="modal-summary"></div>
+<label>Status<select id="entry-status"><option>Plan to Play</option><option>Playing</option><option>Completed</option><option>On Hold</option><option>Dropped</option></select></label>
+<label>Your rating <span class="muted">(out of 10)</span><input id="entry-rating" type="number" min="0" max="10" step="0.5" placeholder="Not rated"></label>
+<label>Hours played<input id="entry-hours" type="number" min="0" step="0.5" placeholder="0"></label>
+<label>Personal notes<textarea id="entry-notes" rows="3" placeholder="Thoughts, memories, things to revisit…"></textarea></label>
+<div class="modal-actions"><button type="button" class="danger hidden" id="delete-entry">Remove from library</button><span></span><button class="secondary" value="cancel">Cancel</button><button class="primary" id="save-entry" value="default">Save entry</button></div>
+</form></dialog>
+<script src="./config.js"></script><script src="./app.js"></script></body></html>
